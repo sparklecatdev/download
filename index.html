@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simple guide to downloading Plural Star on Android and iPhone.">
+  <meta name="description" content="A simple guide to downloading Plural Star on your phone or computer.">
   <meta name="theme-color" content="#aaa8c2">
   <link rel="canonical" href="https://download.sparklecat.dev/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +35,9 @@
     .intro { max-width: 580px; margin: 12px auto 24px; font-size: 1.15rem; }
     .buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .button { display: inline-block; padding: 10px 20px; border-radius: 14px; background: #725593; border: 2px solid #60467c; color: #fff; text-decoration: none; font-family: "Baloo 2", cursive; font-weight: 800; line-height: 1.3; }
+    .button:focus-visible { outline: 3px solid #a34887; outline-offset: 4px; }
+    .guide { display: none; }
+    .guide:target { display: block; }
     .button:hover { background: #5e437e; color: #fff; }
     .button.secondary { background: #f0e8fa; color: #523b70; }
     .section-label { margin-bottom: 10px; }
@@ -57,10 +60,16 @@
       <section class="card hero">
         <p class="eyebrow">a little download guide ✦</p>
         <h1>Plural Star</h1>
-        <p class="intro">Get Plural Star on your phone, with a little help along the way.</p>
-        <div class="buttons"><a class="button" href="#android">I have an Android</a><a class="button secondary" href="#iphone">I have an iPhone</a></div>
+        <p class="intro">Choose your device to get started.</p>
+        <nav class="buttons" aria-label="Choose your device">
+          <a class="button" href="#android">Android</a>
+          <a class="button secondary" href="#iphone">iPhone &amp; iPad</a>
+          <a class="button secondary" href="#windows">Windows</a>
+          <a class="button secondary" href="#mac">Mac</a>
+          <a class="button secondary" href="#linux">Linux</a>
+        </nav>
       </section>
-      <section class="card" id="android">
+      <section class="card guide" id="android">
         <p class="eyebrow section-label">for android</p>
         <h2>Download from GitHub</h2>
         <p>You'll download an APK, which is the app's installation file.</p>
@@ -69,31 +78,47 @@
           <li><div><h3>Open the download</h3><p>When the download finishes, tap it in your browser's downloads or in your phone's Files app.</p></div></li>
           <li><div><h3>Allow and install</h3><p>If your phone asks for permission to install apps from this source, allow it, then go back and tap <strong>Install</strong>. Open Plural Star when it's done.</p></div></li>
         </ol>
-        <div class="note"><p>Prefer the usual way? Plural Star is also on <a href="https://play.google.com/store/apps/details?id=com.pluralspace.app">Google Play</a>.</p></div>
       </section>
-      <section class="card" id="iphone">
+      <section class="card guide" id="iphone">
         <p class="eyebrow section-label">for iphone &amp; ipad</p>
         <h2>Installing on iPhone</h2>
-        <p>The easiest option is the <a href="https://apps.apple.com/us/app/plural-star/id6763964266">Plural Star App Store page</a>. It doesn't need AltStore or weekly refreshes.</p>
-        <div class="note"><p><strong>Looking for the GitHub download?</strong> As of December 13, 2026, the latest release has an Android APK but no iPhone IPA. An APK won't work on an iPhone. Check the <a href="https://github.com/ByHanyou/Plural-Star/releases/latest">latest release's Assets</a> for an <strong>.ipa</strong> file before following the steps below.</p></div>
+        <div class="note"><p><strong>First, check for an iPhone download.</strong> As of December 14, 2026, the <a href="https://github.com/ByHanyou/Plural-Star/releases/latest">latest release</a> has no iPhone IPA file, so it can't currently be installed using this guide. The Android APK won't work on an iPhone. Check the release's <strong>Assets</strong> for a file ending in <strong>.ipa</strong>.</p></div>
+        <p>If an IPA becomes available, SideStore lets you install it and refresh it on your phone after a one-time computer setup.</p>
         <ol>
-          <li><div><h3>Install AltStore Classic</h3><p>You'll need a Mac or Windows PC, a cable, and your Apple Account. Follow AltStore's official setup guide for <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">Mac</a> or <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Windows</a>. Choose <strong>AltStore Classic</strong>. The guides include setup videos.</p></div></li>
-          <li><div><h3>Trust AltStore</h3><p>On your iPhone, open <strong>Settings → General → VPN &amp; Device Management</strong> and trust your Apple Account under Developer App. On iOS 16 or later, also turn on <strong>Settings → Privacy &amp; Security → Developer Mode</strong> and follow the restart prompts.</p></div></li>
-          <li><div><h3>Download the IPA, if available</h3><p>On your iPhone, open the <a href="https://github.com/ByHanyou/Plural-Star/releases/latest">latest release</a>, expand <strong>Assets</strong>, and download the file ending in <strong>.ipa</strong>. If there isn't one, use the App Store link above instead.</p></div></li>
-          <li><div><h3>Install Plural Star</h3><p>Open AltStore, tap <strong>My Apps</strong>, then tap the <strong>+</strong> in the top corner. Choose the downloaded IPA from Files. Keep AltServer running on your computer while it installs.</p></div></li>
+          <li><div><h3>Set up SideStore</h3><p>You'll need a computer, a cable, Wi-Fi and an Apple Account. Follow the official <a href="https://docs.sidestore.io/docs/installation/prerequisites.html">SideStore setup guide</a>, including its instructions for LocalDevVPN and iloader. Connect your phone to your computer when asked.</p></div></li>
+          <li><div><h3>Finish setup on your phone</h3><p>Follow the <a href="https://docs.sidestore.io/docs/installation/install.html">installation instructions</a> to trust SideStore, enable Developer Mode if asked, connect LocalDevVPN and sign in. In SideStore's <strong>My Apps</strong>, tap the days remaining next to SideStore to refresh it before installing anything else.</p></div></li>
+          <li><div><h3>Download and install the IPA</h3><p>If an IPA is available, download it from the <a href="https://github.com/ByHanyou/Plural-Star/releases/latest">latest release</a>. With LocalDevVPN connected and Wi-Fi on, open SideStore, tap <strong>My Apps</strong>, then <strong>+</strong>, and choose the IPA from Files.</p></div></li>
+        </ol>
+        <h3>Keeping your apps working</h3>
+        <p>A free Apple Account still has a seven-day limit. SideStore tries to refresh apps in the background; it doesn't remove the limit. Keep Wi-Fi and LocalDevVPN connected, allow Background App Refresh for SideStore, and open it occasionally. Automatic refresh isn't guaranteed: check <strong>My Apps</strong> before the days run out and tap <strong>Refresh All</strong> if needed. After setup, you don't need your computer for a normal refresh.</p>
+        <p>A paid <a href="https://developer.apple.com/programs/">Apple Developer Program</a> membership can extend signing to a year; it is optional and costs $99 per year. See the <a href="https://docs.sidestore.io/docs/faq.html">SideStore FAQ</a> for details.</p>
+      </section>
+      <section class="card guide" id="windows">
+        <p class="eyebrow section-label">for windows</p>
+        <h2>Install on Windows</h2>
+        <ol>
+          <li><div><h3>Download the installer</h3><p>Open the <a href="https://github.com/ByHanyou/Plural-Star-Desktop/releases/latest">latest desktop release</a>. Under <strong>Assets</strong>, download the file with <strong>Setup</strong> in its name ending in <strong>.exe</strong>.</p></div></li>
+          <li><div><h3>Open and install</h3><p>Open the downloaded file and follow the installer. If Windows SmartScreen warns that the app is unrecognized, the developer says the app is not code-signed; choose <strong>More info → Run anyway</strong> if you trust the download.</p></div></li>
         </ol>
       </section>
-      <section class="card" id="refresh">
-        <p class="eyebrow section-label">keep it running ✦</p>
-        <h2>About the seven-day limit</h2>
-        <p>With a free Apple Account, apps installed through AltStore expire after seven days. AltStore can try to refresh them automatically, so you don't have to reinstall every week.</p>
+      <section class="card guide" id="mac">
+        <p class="eyebrow section-label">for mac</p>
+        <h2>Install on Mac</h2>
         <ol>
-          <li><div><h3>Keep AltServer ready</h3><p>Leave AltServer running on your computer and set it to start when your computer starts. Your computer must be awake for a refresh.</p></div></li>
-          <li><div><h3>Connect over Wi-Fi</h3><p>Enable Wi-Fi sync for your iPhone in Finder or iTunes, as shown in the setup guide. Keep your phone and computer on the same Wi-Fi network regularly.</p></div></li>
-          <li><div><h3>Allow background refresh</h3><p>Enable Background App Refresh for AltStore in your iPhone settings and <strong>Background Refresh</strong> in AltStore's settings. Open AltStore occasionally.</p></div></li>
-          <li><div><h3>Check before it expires</h3><p>Automatic refresh isn't guaranteed. In AltStore, open <strong>My Apps</strong> to check the days remaining. If needed, tap <strong>Refresh All</strong> while AltServer is running on the same Wi-Fi, or connect with a cable.</p></div></li>
+          <li><div><h3>Check your Mac</h3><p>The current download is for Macs with Apple silicon (M1 or newer). To check, choose <strong>Apple menu → About This Mac</strong> and look for an Apple chip.</p></div></li>
+          <li><div><h3>Download the app</h3><p>Open the <a href="https://github.com/ByHanyou/Plural-Star-Desktop/releases/latest">latest desktop release</a>. Under <strong>Assets</strong>, download the file ending in <strong>arm64.dmg</strong>.</p></div></li>
+          <li><div><h3>Install and open</h3><p>Open the downloaded DMG and drag Plural Star into your Applications folder. Open it from Applications.</p></div></li>
         </ol>
-        <p class="small">If AltStore itself expires, use AltServer to install AltStore again without deleting it first. See <a href="https://faq.altstore.io/altstore-classic/altserver">AltStore's refresh guide</a> or its <a href="https://faq.altstore.io/altstore-classic/troubleshooting-guide">troubleshooting guide</a>.</p>
+        <div class="note"><p>Have an Intel Mac? The current release doesn't include an Intel Mac download. Check the release page for a newer compatible file.</p></div>
+      </section>
+      <section class="card guide" id="linux">
+        <p class="eyebrow section-label">for linux</p>
+        <h2>Install on Linux</h2>
+        <ol>
+          <li><div><h3>Download the app</h3><p>Open the <a href="https://github.com/ByHanyou/Plural-Star-Desktop/releases/latest">latest desktop release</a>. Under <strong>Assets</strong>, download the file ending in <strong>.AppImage</strong>.</p></div></li>
+          <li><div><h3>Allow it to run</h3><p>In your file manager, right-click the downloaded file, open <strong>Properties</strong>, and allow it to run as a program. The wording varies by desktop.</p></div></li>
+          <li><div><h3>Open Plural Star</h3><p>Double-click the AppImage to start the app. Keep the file somewhere you can find it again.</p></div></li>
+        </ol>
       </section>
     </main>
     <footer>Made with care by <a href="https://sparklecat.dev/">sparklecat.dev</a> · <a href="https://github.com/ByHanyou/Plural-Star">Plural Star on GitHub</a></footer>
